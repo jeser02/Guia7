@@ -1,0 +1,76 @@
+<!-- app/views/users/index.html.erb -->
+<h1>Users</h1>
+
+<div style="margin-bottom: 20px;">
+  <%= link_to 'New User', new_user_path, class: 'btn-new' %>
+</div>
+
+<table style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="text-align: left; padding: 8px;">Name</th>
+      <th style="text-align: left; padding: 8px;">Email</th>
+      <th style="text-align: left; padding: 8px;">Programador</th>
+      <th style="text-align: left; padding: 8px;">Birthday</th>
+      <th style="text-align: left; padding: 8px;">Work time</th>
+      <th style="text-align: left; padding: 8px;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr style="border-bottom: 1px solid #ddd;">
+        <td style="padding: 8px;"><%= user.name %></td>
+        <td style="padding: 8px;"><%= user.email %></td>
+        <td style="padding: 8px;"><%= user.programador ? 'Yes' : 'No' %></td>
+        <td style="padding: 8px;"><%= user.birthday %></td>
+        <td style="padding: 8px;"><%= user.work_time %></td>
+        <td style="padding: 8px;">
+          <%= link_to 'Show', user_path(user), style: 'margin-right: 10px;' %>
+          <%= link_to 'Edit', edit_user_path(user), style: 'margin-right: 10px;' %>
+
+          <!-- button_to genera un formulario que hará DELETE sin depender de JS -->
+          <%= button_to 'Destroy',
+                        user_path(user),
+                        method: :delete,
+                        data: { confirm: 'Are you sure?' },
+                        form: { style: 'display:inline' },
+                        class: 'btn-destroy' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<style>
+  .btn-new {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+
+  .btn-new:hover {
+    background-color: #45a049;
+  }
+
+  /* Estilo para que button_to parezca un enlace rojo */
+  .btn-destroy {
+    background: none;
+    border: none;
+    color: red;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+  }
+
+  .btn-destroy:hover {
+    opacity: 0.8;
+  }
+
+  table th, table td {
+    vertical-align: middle;
+  }
+</style>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AppMySQL</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Incluye los helpers de Rails UJS (necesarios para que funcione el link_to :delete) -->
+    <%= javascript_include_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  </head>
+
+  <body style="font-family: Arial; margin: 20px;">
+    <% if notice %>
+      <p style="color: green; font-weight: bold;"><%= notice %></p>
+    <% end %>
+    <%= yield %>
+  </body>
+</html>

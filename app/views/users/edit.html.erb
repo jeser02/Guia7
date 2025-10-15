@@ -1,0 +1,52 @@
+<h1>Edit User</h1>
+
+<%= form_with(model: @user, local: true) do |form| %>
+  <% if @user.errors.any? %>
+    <div id="error_explanation" style="color: red;">
+      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :password %><br>
+    <%= form.password_field :password %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :email %><br>
+    <%= form.email_field :email %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :programador %><br>
+    <%= form.check_box :programador %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :birthday %><br>
+    <%= form.date_field :birthday %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :work_time %><br>
+    <%= form.time_field :work_time %>
+  </div>
+
+  <div class="form-group" style="margin-top: 15px;">
+    <%= form.submit "Update User" %>
+  </div>
+<% end %>
+
+<br>
+<%= link_to 'Back to Users', users_path %>
+

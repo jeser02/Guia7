@@ -1,0 +1,31 @@
+<h1>User was successfully created.</h1>
+
+<div class="user-details" style="margin-top: 20px;">
+  <p><strong>Name:</strong> <%= @user.name %></p>
+  <p><strong>Password:</strong> <%= @user.password %></p>
+  <p><strong>Email:</strong> <%= @user.email %></p>
+  <p><strong>Programador:</strong> <%= @user.programador ? 'true' : 'false' %></p>
+  <p><strong>Birthday:</strong> <%= @user.birthday %></p>
+  <p><strong>Work time:</strong> <%= @user.work_time %></p>
+</div>
+
+<div style="margin-top: 20px;">
+  <%= link_to 'Edit', edit_user_path(@user), style: "margin-right: 10px;" %> |
+  <%= link_to 'Back', users_path, style: "margin-left: 10px;" %>
+</div>
+
+<style>
+  .user-details p {
+    margin: 5px 0;
+    font-size: 16px;
+  }
+
+  a {
+    text-decoration: none;
+    color: #007BFF;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

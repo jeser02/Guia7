@@ -1,0 +1,98 @@
+/* General layout */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  color: #333;
+}
+
+/* Contenedor */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Títulos */
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Formularios */
+form div {
+  margin-bottom: 15px;
+}
+
+form label {
+  display: inline-block;
+  width: 140px; /* etiqueta alineada a la izquierda */
+  font-weight: bold;
+}
+
+form input, form select {
+  padding: 5px;
+  width: 250px;
+}
+
+/* Botón submit */
+form input[type="submit"] {
+  padding: 8px 15px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+form input[type="submit"]:hover {
+  background-color: #45a049;
+}
+
+/* Enlaces */
+a {
+  text-decoration: none;
+  color: #007BFF;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Mensajes de error */
+#error_explanation {
+  border: 1px solid #f5c6cb;
+  background-color: #f8d7da;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+th {
+  background-color: #f2f2f2;
+  text-align: left;
+}
+
+.user-list {
+  margin-top: 20px;
+}
+
+.user-item {
+  padding: 10px 0;
+}
+
+.user-item p {
+  margin: 2px 0;
+}
+
